@@ -7,8 +7,9 @@ OUT = sys.argv[1]
 DOMAIN = "https://www.chalet-bizet-limone-piemonte.com"
 LANGS = ["en","it","fr"]
 PATH = {"en":"/","it":"/it/","fr":"/fr/"}
-HERO = ['46','01','06','03','31']
-GAL = ['01','46','06','02','03','14','26','04','24','07','15','31','38','35','20','29','05','33','30','25','37','36','16','12','13','08','11','10','65','67','68','76','64']
+HERO = ['43','46','01','66','06','03','31']
+HERO_POS = {'01':'center 40%','66':'center 60%'}
+GAL = ['01','46','06','02','03','43','14','26','04','24','07','15','31','38','35','20','29','05','33','30','25','37','36','16','12','13','08','11','10','65','66','67','68','76','64']
 LAT, LNG = 44.1675625, 7.5679375
 EMAIL = os.environ.get("SITE_EMAIL","")   # contact address, set by the owner
 WA = "31610577479"
@@ -37,7 +38,7 @@ def page(lang):
     nav = "".join(f'<a href="#{i}">{e(n)}</a>' for i,n in zip(["chalet","photos","reviews","location","book"],t["nav"]))
     def lhref(l): return ("./" if lang=="en" else "../") + ("" if l=="en" else l+"/")
     langsw = "".join(f'<a href="{lhref(l)}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l==lang else '') + f'>{l.upper()}</a>' for l in LANGS)
-    slides = "".join(f'<div class="slide{" on" if i==0 else ""}" data-bg="{p}img/chalet-bizet-{n}-xl.jpg"' + (f' style="background-image:url({p}img/chalet-bizet-{n}-xl.jpg)"' if i==0 else '') + f' role="img" aria-label="{e(alt(lang,n))}"></div>' for i,n in enumerate(HERO))
+    slides = "".join(f'<div class="slide{" on" if i==0 else ""}" data-bg="{p}img/chalet-bizet-{n}-xl.jpg"' + f' style="background-position:{HERO_POS.get(n,"center")}' + (f';background-image:url({p}img/chalet-bizet-{n}-xl.jpg)' if i==0 else '') + f'" role="img" aria-label="{e(alt(lang,n))}"></div>' for i,n in enumerate(HERO))
     dots = "".join(f'<button class="dot{" on" if i==0 else ""}" aria-label="{i+1}" data-i="{i}"></button>' for i in range(len(HERO)))
     facts = "".join(f'<li><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a,b in t["facts"])
     about = "".join(f"<p>{e(x)}</p>" for x in t["about"])
