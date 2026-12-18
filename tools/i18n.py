@@ -33,10 +33,10 @@ REVIEWS = [
   "en":"Wonderful apartment! Nothing is missing, we felt right at home. We'll definitely be back!",
   "it":"Appartamento meraviglioso! Non manca nulla, ci siamo sentiti a casa. Torneremo sicuramente!",
   "fr":"Appartement merveilleux ! Rien ne manque, nous nous sommes sentis comme à la maison. Nous reviendrons, c'est sûr !"}),
- ("Raffaella","booking","2024-08","8",{
-  "en":"A beautiful chalet with advanced technology! We loved everything.",
-  "it":"Chalet bellissimo e tecnologia avanzata! Tutto!",
-  "fr":"Un chalet magnifique et une technologie de pointe ! Tout nous a plu."}),
+ ("Antonin","booking","2026-01","10",{
+  "en":"Exceptional",
+  "it":"Eccezionale",
+  "fr":"Exceptionnel"}),
 ]
 
 MONTHS = {
