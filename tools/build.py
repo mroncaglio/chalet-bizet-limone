@@ -5,8 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n import T, REVIEWS, MONTHS, ALT
 OUT = sys.argv[1]
 DOMAIN = "https://www.chalet-bizet-limone-piemonte.com"
-LANGS = ["en","it","fr"]
-PATH = {"en":"/","it":"/it/","fr":"/fr/"}
+LANGS = ["en","it","fr","es","nl"]
+PATH = {"en":"/","it":"/it/","fr":"/fr/","es":"/es/","nl":"/nl/"}
 HERO = ['43','46','01','66','06','03','31']
 HERO_POS = {'01':'center 40%','66':'center 60%'}
 GAL = ['01','46','06','02','03','43','14','26','04','24','07','15','31','38','35','20','29','05','33','30','25','37','36','16','12','13','08','11','10','65','66','67','68','76','64']
@@ -55,7 +55,7 @@ def page(lang):
     info = "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in t["info"])
     faqh = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in t["faq"])
     bbox = f"{LNG-0.02},{LAT-0.012},{LNG+0.02},{LAT+0.012}"
-    wa_msg = {"en":"Hello Marco, I'd like to book Chalet Bizet from … to … for … guests.","it":"Ciao Marco, vorrei prenotare Chalet Bizet dal … al … per … persone.","fr":"Bonjour Marco, je souhaite réserver Chalet Bizet du … au … pour … personnes."}[lang]
+    wa_msg = {"en":"Hello Marco, I'd like to book Chalet Bizet from … to … for … guests.","it":"Ciao Marco, vorrei prenotare Chalet Bizet dal … al … per … persone.","fr":"Bonjour Marco, je souhaite réserver Chalet Bizet du … au … pour … personnes.","es":"Hola Marco, me gustaría reservar Chalet Bizet del … al … para … personas.","nl":"Hallo Marco, ik wil Chalet Bizet graag boeken van … tot … voor … gasten."}[lang]
     booking_block = (f'<div id="smoobu" data-src="{e(SMOOBU_IFRAME)}"></div>' if SMOOBU_IFRAME else f'<p class="fallback">{e(t["book_fallback"])}</p>')
     mail_btn = f'<a class="btn ghost" href="mailto:{EMAIL}?subject=Chalet%20Bizet">{e(t["contact_mail"])}</a>' if EMAIL else ''
     mail_foot = f'<a href="mailto:{EMAIL}">{e(EMAIL)}</a> · ' if EMAIL else ''
@@ -165,6 +165,7 @@ def page(lang):
 </section>
 
 <section class="wrap hosts">
+ <img class="hosts-photo" src="{p}img/hosts-marco-astrid.jpg" srcset="{p}img/hosts-marco-astrid.jpg 480w, {p}img/hosts-marco-astrid-l.jpg 760w" sizes="(max-width:600px) 80vw, 320px" width="480" height="360" alt="Marco &amp; Astrid" loading="lazy" decoding="async">
  <div><h2>{e(t["hosts_h"])}</h2><p>{e(t["hosts"])}</p></div>
 </section>
 </main>

@@ -87,6 +87,7 @@ h1 .tag{display:block;font-family:-apple-system,sans-serif;font-weight:400;font-
 .faq summary::after{content:"+";position:absolute;right:0;color:var(--wood);font-size:22px;line-height:1}.faq details[open] summary::after{content:"–"}
 .faq p{margin:.6em 0 0;color:var(--muted)}
 .hosts{max-width:820px;text-align:center}
+.hosts-photo{display:block;width:320px;max-width:80vw;height:auto;margin:0 auto 18px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 /* footer */
 .foot{background:#1f1811;color:#e9e1d6;padding:44px 0;font-size:15px}.foot a{color:#f0c89a}.foot .muted{color:#a99c8c}
 .foot-langs a{color:#e9e1d6;opacity:.8}
