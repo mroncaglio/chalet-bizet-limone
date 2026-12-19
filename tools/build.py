@@ -15,7 +15,7 @@ EMAIL = os.environ.get("SITE_EMAIL","")   # contact address, set by the owner
 WA = "31610577479"
 AIRBNB = "https://www.airbnb.com/rooms/39750964"
 BOOKING = "https://www.booking.com/hotel/it/chalet-bizet-limone-1400.html"
-SMOOBU_IFRAME = os.environ.get("SMOOBU_IFRAME","")
+SMOOBU_IFRAME = "https://login.smoobu.com/{lang}/booking-tool/iframe/826921/2116271"  # Limone only (apartment 2116271)
 e = html.escape
 def alt(lang, n): return ALT["en"].get(n, "Chalet Bizet")
 
@@ -56,7 +56,7 @@ def page(lang):
     faqh = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in t["faq"])
     bbox = f"{LNG-0.02},{LAT-0.012},{LNG+0.02},{LAT+0.012}"
     wa_msg = {"en":"Hello Marco, I'd like to book Chalet Bizet from … to … for … guests.","it":"Ciao Marco, vorrei prenotare Chalet Bizet dal … al … per … persone.","fr":"Bonjour Marco, je souhaite réserver Chalet Bizet du … au … pour … personnes.","es":"Hola Marco, me gustaría reservar Chalet Bizet del … al … para … personas.","nl":"Hallo Marco, ik wil Chalet Bizet graag boeken van … tot … voor … gasten."}[lang]
-    booking_block = (f'<div id="smoobu" data-src="{e(SMOOBU_IFRAME)}"></div>' if SMOOBU_IFRAME else f'<p class="fallback">{e(t["book_fallback"])}</p>')
+    booking_block = (f'<div id="smoobu" data-src="{e(SMOOBU_IFRAME.format(lang=lang))}"></div>' if SMOOBU_IFRAME else f'<p class="fallback">{e(t["book_fallback"])}</p>')
     mail_btn = f'<a class="btn ghost" href="mailto:{EMAIL}?subject=Chalet%20Bizet">{e(t["contact_mail"])}</a>' if EMAIL else ''
     mail_foot = f'<a href="mailto:{EMAIL}">{e(EMAIL)}</a> · ' if EMAIL else ''
     return f'''<!DOCTYPE html>
@@ -80,7 +80,7 @@ def page(lang):
 <body>
 <header class="top">
  <a class="brand" href="#top">CHALET BIZET<small>LIMONE 1400</small></a>
- <nav class="menu" aria-label="Menu">{nav}</nav>
+ <nav class="menu" aria-label="Menu">{nav}<div class="langs menu-langs">{langsw}</div></nav>
  <div class="langs">{langsw}</div>
  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
