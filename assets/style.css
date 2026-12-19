@@ -112,3 +112,6 @@ h1 .tag{display:block;font-family:-apple-system,sans-serif;font-weight:400;font-
 }
 @media (max-width:640px){.rv{flex-basis:100%}.info div{grid-template-columns:1fr;gap:2px}.gallery{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){.slide.on{animation:none}.rv-track{transition:none}}
+
+.terms-note{font-size:14px;opacity:.85}.terms-note a{color:inherit;text-decoration:underline}
+.legal .top{position:sticky}.legal-text{max-width:820px;padding-top:40px;padding-bottom:60px}.legal-text h1{font-size:clamp(30px,4vw,44px)}.legal-text h2{font-size:22px;margin-top:1.6em}.legal-text .muted{color:#8a7d6e;font-size:14px}

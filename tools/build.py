@@ -3,6 +3,7 @@ import sys, os, json, html
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n import T, REVIEWS, MONTHS, ALT
+from terms_i18n import TERMS
 OUT = sys.argv[1]
 DOMAIN = "https://www.chalet-bizet-limone-piemonte.com"
 LANGS = ["en","it","fr","es","nl"]
@@ -149,6 +150,7 @@ def page(lang):
 <section id="book" class="book-sec">
  <div class="wrap">
   <h2>{e(t["book_h"])}</h2><p>{e(t["book_sub"])}</p>
+  <p class="terms-note"><a href="terms/">{e(TERMS[lang]["accept"])}</a></p>
   {booking_block}
   <div class="contact-btns">
    <a class="btn" href="https://wa.me/{WA}?text={quote(wa_msg)}" target="_blank" rel="noopener">{e(t["contact_wa"])}</a>
@@ -175,6 +177,7 @@ def page(lang):
   <p><strong>Chalet Bizet · Limone 1400</strong><br>Panice Soprana, 12015 Limone Piemonte (CN), Italia</p>
   <p>{mail_foot}<a href="https://wa.me/{WA}">WhatsApp +31 6 10577479</a></p>
   <p class="muted">{e(t["footer_lic"])} · © <span class="yr">2026</span> Chalet Bizet. {e(t["rights"])}</p>
+  <p><a href="terms/">{e(TERMS[lang]["link"])}</a></p>
   <p class="langs foot-langs">{langsw}</p>
  </div>
 </footer>
@@ -184,13 +187,51 @@ def page(lang):
 </body>
 </html>'''
 
+def terms_page(lang):
+    t = T[lang]; tm = TERMS[lang]; p = "../" if lang=="en" else "../../"
+    url = DOMAIN + PATH[lang] + "terms/"
+    hl = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN+PATH[l]}terms/">' for l in LANGS)
+    langsw = "".join(f'<a href="{p}{"" if l=="en" else l+"/"}terms/" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l==lang else '') + f'>{l.upper()}</a>' for l in LANGS)
+    body = "".join(f'<h2>{e(h)}</h2>' + "".join(f'<p>{e(x)}</p>' for x in ps) for h,ps in tm["s"])
+    home = p + ("" if lang=="en" else lang+"/")
+    return f'''<!DOCTYPE html>
+<html lang="{t["htmllang"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(tm["page_title"])}</title>
+<link rel="canonical" href="{url}">
+{hl}
+<link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{p}assets/style.css">
+</head>
+<body class="legal">
+<header class="top solid">
+ <a class="brand" href="{home}">CHALET BIZET<small>LIMONE 1400</small></a>
+ <div class="langs" style="margin-left:auto">{langsw}</div>
+</header>
+<main class="wrap legal-text">
+ <p><a href="{home}">← {e(tm["back"])}</a></p>
+ <h1>{e(tm["title"])}</h1>
+ <p class="muted">{e(tm["updated"])}</p>
+ <p>{e(tm["intro"])}</p>
+ {body}
+</main>
+<footer class="foot"><div class="wrap"><p><strong>Chalet Bizet · Limone 1400</strong><br>Panice Soprana, 12015 Limone Piemonte (CN), Italia</p><p><a href="https://wa.me/{WA}">WhatsApp +31 6 10577479</a></p><p class="muted">{e(t["footer_lic"])}</p></div></footer>
+</body>
+</html>'''
+
 for l in LANGS:
     d = OUT if l=="en" else os.path.join(OUT,l)
+    os.makedirs(os.path.join(d,"terms"), exist_ok=True)
+    open(os.path.join(d,"terms","index.html"),"w",encoding="utf-8").write(terms_page(l))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(l))
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for l in LANGS:
     sm += f'<url><loc>{DOMAIN+PATH[l]}</loc>' + "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{DOMAIN+PATH[k]}"/>' for k in LANGS) + '</url>\n'
+for l in LANGS:
+    sm += f'<url><loc>{DOMAIN+PATH[l]}terms/</loc>' + "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{DOMAIN+PATH[k]}terms/"/>' for k in LANGS) + '</url>\n'
 open(os.path.join(OUT,"sitemap.xml"),"w").write(sm + '</urlset>\n')
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 open(os.path.join(OUT,"CNAME"),"w").write("www.chalet-bizet-limone-piemonte.com\n")
