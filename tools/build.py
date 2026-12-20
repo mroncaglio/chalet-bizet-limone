@@ -30,7 +30,7 @@ HERO = ['43','46','01','66','06','03','31']
 HERO_POS = {'01':'center 40%','66':'center 60%'}
 GAL = ['01', '46', '06', '02', '03', '43', '14', '26', '04', '24', '07', '15', '31', '38', '35', '20', '29', '05', '33', '30', '25', '37', '36', '16', '12', '13', '08', '11', 'icon', '10', '65', '66', '67', '68', '76', '64']
 LAT, LNG = 44.1675625, 7.5679375
-EMAIL = os.environ.get("SITE_EMAIL","")   # contact address, set by the owner
+EMAIL = os.environ.get("SITE_EMAIL","")   # contact address shown on the site: set SITE_EMAIL when building
 WA = "31610577479"
 AIRBNB = "https://www.airbnb.com/rooms/39750964"
 BOOKING = "https://www.booking.com/hotel/it/chalet-bizet-limone-1400.html"
@@ -61,6 +61,17 @@ def navhtml(lang, cur):
     items.insert(2, ("#reviews", T[lang]["nav"][2]))
     def href(s): return PATH[lang] + ("#reviews" if s=="#reviews" else (s+"/" if s else ""))
     return "".join(f'<a href="{href(s)}"' + (' aria-current="page"' if s==cur else '') + f'>{e(n)}</a>' for s,n in items)
+
+WA_SVG = '<svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.1 16 5.1s11 4.8 11 10.7-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>'
+TEL_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>'
+MAIL_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>'
+CB_T = {"en":("Call","Email"),"it":("Chiama","Email"),"fr":("Appeler","E-mail"),"es":("Llamar","Email"),"nl":("Bellen","E-mail")}
+OR_T = {"en":"Or contact us directly:","it":"Oppure contattaci direttamente:","fr":"Ou contactez-nous directement :","es":"O contáctanos directamente:","nl":"Of neem direct contact op:"}
+def cbtns(lang, wa_text):
+    c, m = CB_T[lang]
+    return (f'<div class="cbtns"><a class="cb cb-wa" href="https://wa.me/{WA}?text={quote(wa_text)}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a>'
+            f'<a class="cb cb-tel" href="tel:+{WA}">{TEL_SVG}<span>{c} +31 6 10577479</span></a>' +
+            (f'<a class="cb cb-mail" href="mailto:{EMAIL}?subject=Chalet%20Bizet">{MAIL_SVG}<span>{e(EMAIL)}</span></a>' if EMAIL else '') + '</div>')
 
 def page(lang):
     t = T[lang]; p = "" if lang=="en" else "../"
@@ -109,9 +120,10 @@ def page(lang):
    <label><span>{e(R['name'])}</span><input type="text" name="n" autocomplete="name"></label>
    <label class="wide"><span>{e(R['msg'])}</span><textarea name="m" rows="3"></textarea></label>
    <p class="rq-err" hidden></p>
-   <div class="wide rq-btns"><button class="btn" type="submit">{e(R['send'])}</button><a class="btn ghost" href="tel:+{WA}">{e(R['call'])} · +31 6 10577479</a></div>
+   <div class="wide rq-btns"><button class="cb cb-wa" type="submit">{WA_SVG}<span>{e(R['send'])}</span></button></div>
    <p class="wide muted small">{e(R['note'])}</p>
-  </form>'''
+  </form>
+  <div class="rq-alt"><p class="rq-or">{e(OR_T[lang])}</p>{cbtns(lang, wa_msg)}</div>'''
     mail_btn = f'<a class="btn ghost" href="mailto:{EMAIL}?subject=Chalet%20Bizet">{e(t["contact_mail"])}</a>' if EMAIL else ''
     mail_foot = f'<a href="mailto:{EMAIL}">{e(EMAIL)}</a> · ' if EMAIL else ''
 
@@ -202,6 +214,7 @@ def page(lang):
  <div><h2>{e(t["hosts_h"])}</h2><p>{e(t["hosts"])}</p></div>
 </section>
 <section class="wrap bizet"><img src="/img/logo-icon-160.png?v=2" width="120" height="120" alt="Bizet" loading="lazy"><div><h2>{e(P["bizet_h"])}</h2><p>{e(P["bizet"])}</p></div></section>
+<section class="wrap about-contact"><h2>{e(P["write_h"])}</h2>{cbtns(lang, wa_msg)}</section>
 <section class="wrap seasons">
  <h2>{e(t["seasons_h"])}</h2>
  <div class="cards">
@@ -213,11 +226,7 @@ def page(lang):
 <section class="wrap two contact-sec">
  <div>
   <h2>{e(P["write_h"])}</h2>
-  <div class="contact-btns left">
-   <a class="btn" href="https://wa.me/{WA}?text={quote(wa_msg)}" target="_blank" rel="noopener">WhatsApp</a>
-   <a class="btn ghost" href="tel:+{WA}">{e(P["call"])} +31 6 10577479</a>
-   {mail_btn}
-  </div>
+  {cbtns(lang, wa_msg)}
   <h2>{e(P["addr_h"])}</h2>
   <p>Chalet Bizet · Limone 1400<br>Strada Panice Soprana<br>12015 Limone Piemonte (CN), Italia</p>
   <p class="muted">{e(P["also"])} <a href="{AIRBNB}" target="_blank" rel="noopener">Airbnb</a> · <a href="{BOOKING}" target="_blank" rel="noopener">Booking.com</a></p>

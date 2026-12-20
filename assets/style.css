@@ -208,3 +208,14 @@ h1 .tag{display:block;font-family:-apple-system,sans-serif;font-weight:400;font-
 @media (max-width:760px){.rq{grid-template-columns:1fr 1fr;padding:16px}}
 @media (max-width:420px){.rq{grid-template-columns:1fr}}
 .rq-btns button.btn{font-family:inherit;font-size:inherit;font-weight:600;line-height:inherit}
+/* contact buttons with icons (Marco 2026-12-20) */
+.cbtns{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 24px}
+.cb{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;line-height:1.2}
+.cb svg{flex:none}
+.cb-wa{background:#25D366;color:#fff}.cb-wa:hover{background:#1ebe5a}
+.cb-tel{background:var(--wood);color:#fff}.cb-tel:hover{background:var(--ink)}
+.cb-mail{background:#fff;color:var(--wood);border:2px solid var(--wood)}.cb-mail:hover{background:var(--snow)}
+.rq-or{text-align:left;max-width:900px;margin:18px auto 0;font-weight:600}
+.book-sec .cbtns{max-width:900px;margin:10px auto 0;justify-content:flex-start}
+.about-contact{text-align:left}
+.rq-alt{max-width:900px;margin:22px auto 0;text-align:left}.rq-alt .rq-or{margin:0 0 4px;max-width:none}.rq-alt .cbtns{margin:8px 0 0}
