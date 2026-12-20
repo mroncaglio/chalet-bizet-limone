@@ -141,3 +141,4 @@ h1 .tag{display:block;font-family:-apple-system,sans-serif;font-weight:400;font-
 .menu .menu-langs a[aria-current]{outline:none;color:var(--wood);font-weight:700}
 .foot-langs{flex-wrap:wrap;gap:10px}
 .foot-langs a{display:inline-flex;align-items:center;gap:6px;outline:none}
+.brand img.brand-logo{border-radius:8px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 6px rgba(0,0,0,.12)}
