@@ -123,3 +123,21 @@ h1 .tag{display:block;font-family:-apple-system,sans-serif;font-weight:400;font-
 @media(max-width:420px){.brand{font-size:18px}.brand img{width:40px;height:40px}.brand small{font-size:8px;letter-spacing:.18em}}
 .brand img.brand-logo{width:auto;height:58px;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
 @media(max-width:420px){.brand img.brand-logo{height:44px;width:auto}}
+/* menu brown on white bar, flag language picker (Marco 2026-12-20) */
+.top.solid .menu a{color:var(--wood)}
+.top.solid .menu a:hover{color:var(--ink)}
+.flag{display:inline-flex;flex:none}.flag svg{display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.lp{position:relative}
+.lp summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 4px}
+.lp summary::-webkit-details-marker{display:none}
+.lp .caret{font-size:11px;opacity:.85}
+.lp-menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px;min-width:170px;text-shadow:none}
+.lp-menu a,.langs .lp-menu a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:7px;color:var(--ink);font-size:14.5px;font-weight:500;opacity:1;outline:none;text-decoration:none}
+.lp-menu a:hover{background:var(--snow)}
+.lp-menu a[aria-current]{color:var(--wood);outline:none}
+.langs a[aria-current]{outline:none}
+.menu .menu-langs{flex-wrap:wrap}
+.menu .menu-langs a{display:flex;align-items:center;gap:8px;outline:none}
+.menu .menu-langs a[aria-current]{outline:none;color:var(--wood);font-weight:700}
+.foot-langs{flex-wrap:wrap;gap:10px}
+.foot-langs a{display:inline-flex;align-items:center;gap:6px;outline:none}

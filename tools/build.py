@@ -5,6 +5,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n import T, REVIEWS, MONTHS, ALT
 from terms_i18n import TERMS
 import hashlib
+
+FLAG = {
+ "en": '<svg viewBox="0 0 30 20" width="26" height="17" aria-hidden="true"><clipPath id="fuk"><rect width="30" height="20" rx="2"/></clipPath><g clip-path="url(#fuk)"><rect width="30" height="20" fill="#012169"/><path d="M0,0 30,20M30,0 0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 30,20M30,0 0,20" stroke="#C8102E" stroke-width="1.5"/><path d="M15,0v20M0,10h30" stroke="#fff" stroke-width="6"/><path d="M15,0v20M0,10h30" stroke="#C8102E" stroke-width="3.4"/></g></svg>',
+ "it": '<svg viewBox="0 0 30 20" width="26" height="17" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg>',
+ "fr": '<svg viewBox="0 0 30 20" width="26" height="17" aria-hidden="true"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>',
+ "es": '<svg viewBox="0 0 30 20" width="26" height="17" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>',
+ "nl": '<svg viewBox="0 0 30 20" width="26" height="17" aria-hidden="true"><rect width="30" height="7" fill="#AE1C28"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#21468B"/></svg>',
+}
+LNAME = {"en":"English","it":"Italiano","fr":"Français","es":"Español","nl":"Nederlands"}
+def lang_links(lang, href):
+    return "".join(f'<a href="{href(l)}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l==lang else '') + f'><span class="flag">{FLAG[l]}</span>{LNAME[l]}</a>' for l in LANGS)
+def lang_pick(lang, href):
+    return f'<details class="lp"><summary aria-label="Language: {LNAME[lang]}"><span class="flag">{FLAG[lang]}</span><span class="caret" aria-hidden="true">▾</span></summary><div class="lp-menu">{lang_links(lang, href)}</div></details>'
 _ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def _v(f): return hashlib.md5(open(os.path.join(_ROOT,'assets',f),'rb').read()).hexdigest()[:8]
 CSSV,JSV=_v('style.css'),_v('site.js')
@@ -42,7 +55,8 @@ def page(lang):
     faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in t["faq"]]}
     nav = "".join(f'<a href="#{i}">{e(n)}</a>' for i,n in zip(["chalet","photos","reviews","location","book"],t["nav"]))
     def lhref(l): return ("./" if lang=="en" else "../") + ("" if l=="en" else l+"/")
-    langsw = "".join(f'<a href="{lhref(l)}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l==lang else '') + f'>{l.upper()}</a>' for l in LANGS)
+    langsw = lang_links(lang, lhref)
+    langpick = lang_pick(lang, lhref)
     slides = "".join(f'<div class="slide{" on" if i==0 else ""}" data-bg="{p}img/chalet-bizet-{n}-xl.jpg"' + f' style="background-position:{HERO_POS.get(n,"center")}' + (f';background-image:url({p}img/chalet-bizet-{n}-xl.jpg)' if i==0 else '') + f'" role="img" aria-label="{e(alt(lang,n))}"></div>' for i,n in enumerate(HERO))
     dots = "".join(f'<button class="dot{" on" if i==0 else ""}" aria-label="{i+1}" data-i="{i}"></button>' for i in range(len(HERO)))
     facts = "".join(f'<li><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a,b in t["facts"])
@@ -86,7 +100,7 @@ def page(lang):
 <header class="top">
  <a class="brand" href="#top"><img class="brand-logo" src="{p}img/logo-header.png" width="203" height="60" alt="Chalet Bizet · Limone Piemonte 1400"></a>
  <nav class="menu" aria-label="Menu">{nav}<div class="langs menu-langs">{langsw}</div></nav>
- <div class="langs">{langsw}</div>
+ <div class="langs">{langpick}</div>
  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
@@ -195,7 +209,9 @@ def terms_page(lang):
     t = T[lang]; tm = TERMS[lang]; p = "../" if lang=="en" else "../../"
     url = DOMAIN + PATH[lang] + "terms/"
     hl = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN+PATH[l]}terms/">' for l in LANGS)
-    langsw = "".join(f'<a href="{p}{"" if l=="en" else l+"/"}terms/" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l==lang else '') + f'>{l.upper()}</a>' for l in LANGS)
+    _th = lambda l: f'{p}{"" if l=="en" else l+"/"}terms/'
+    langsw = lang_links(lang, _th)
+    langpick = lang_pick(lang, _th)
     body = "".join(f'<h2>{e(h)}</h2>' + "".join(f'<p>{e(x)}</p>' for x in ps) for h,ps in tm["s"])
     home = p + ("" if lang=="en" else lang+"/")
     return f'''<!DOCTYPE html>
@@ -212,7 +228,7 @@ def terms_page(lang):
 <body class="legal">
 <header class="top solid">
  <a class="brand" href="{home}"><img class="brand-logo" src="{p}img/logo-header.png" width="203" height="60" alt="Chalet Bizet · Limone Piemonte 1400"></a>
- <div class="langs" style="margin-left:auto">{langsw}</div>
+ <div class="langs" style="margin-left:auto">{langpick}</div>
 </header>
 <main class="wrap legal-text">
  <p><a href="{home}">← {e(tm["back"])}</a></p>

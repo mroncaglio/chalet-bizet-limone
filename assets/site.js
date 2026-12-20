@@ -45,3 +45,4 @@
     s.onload=function(){BookingToolIframe.initialize({url:sm.dataset.src,baseUrl:'https://login.smoobu.com',target:'#smoobu'})};document.body.appendChild(s)}},{rootMargin:'600px'});io.observe(sm)}
   var y=document.querySelector('.yr');if(y)y.textContent=new Date().getFullYear();
 })();
+document.addEventListener('click',function(e){document.querySelectorAll('details.lp[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
