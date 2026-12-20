@@ -37,6 +37,22 @@ SMOOBU_IFRAME = "https://login.smoobu.com/{lang}/booking-tool/iframe/826921/2116
 e = html.escape
 def alt(lang, n): return ALT["en"].get(n, "Chalet Bizet")
 
+BADGE_T = {
+ "en": ("Guest<br>favourite","One of the most loved homes on Airbnb, according to guests","Reviews","Rated by verified guests who stayed at Chalet Bizet"),
+ "it": ("Amato dagli<br>ospiti","Uno degli alloggi più amati su Airbnb, secondo gli ospiti","Recensioni","Valutato da ospiti verificati che hanno soggiornato allo Chalet Bizet"),
+ "fr": ("Coup de cœur<br>voyageurs","L’un des logements préférés sur Airbnb, d’après les voyageurs","Commentaires","Noté par des voyageurs vérifiés ayant séjourné au Chalet Bizet"),
+ "es": ("Favorito entre<br>huéspedes","Uno de los alojamientos más queridos en Airbnb según los huéspedes","Reseñas","Valorado por huéspedes verificados que se alojaron en Chalet Bizet"),
+ "nl": ("Favoriet bij<br>gasten","Een van de meest geliefde woningen op Airbnb, volgens gasten","Beoordelingen","Beoordeeld door geverifieerde gasten die in Chalet Bizet verbleven"),
+}
+_LAUREL = '<svg viewBox="0 0 12 24" fill="#fff" aria-hidden="true"{st}><path d="M9 23C4 20 2 15 3 9" stroke="#fff" stroke-width="1.2" fill="none"/><ellipse cx="2.6" cy="7.5" rx="1.6" ry="3" transform="rotate(-20 2.6 7.5)"/><ellipse cx="2.4" cy="12.5" rx="1.6" ry="3" transform="rotate(-40 2.4 12.5)"/><ellipse cx="3.8" cy="17" rx="1.6" ry="3" transform="rotate(-60 3.8 17)"/><ellipse cx="6.5" cy="20.5" rx="1.5" ry="2.8" transform="rotate(-75 6.5 20.5)"/></svg>'
+def badges_html(lang):
+    gf, loved, rw, bkt = BADGE_T[lang]; t = T[lang]
+    l1 = _LAUREL.replace("{st}",""); l2 = _LAUREL.replace("{st}",' style="transform:scaleX(-1)"')
+    return (f'<div class="badges">'
+      f'<a class="badge" href="{AIRBNB}" target="_blank" rel="noopener"><span class="b-brand air">Airbnb</span><span class="b-label">{l1}<span>{gf}</span>{l2}</span><span class="b-text">{loved}</span><span class="b-num"><b>5.0</b><i>★★★★★</i></span><span class="b-rev"><b>5</b><span>{rw}</span></span></a>'
+      f'<a class="badge" href="{BOOKING}" target="_blank" rel="noopener"><span class="b-brand bk">Booking.com</span><span class="b-label"><span>{t["exceptional"]}</span></span><span class="b-text">{bkt}</span><span class="b-num"><b>9.6</b></span><span class="b-rev"><b>8</b><span>{rw}</span></span></a>'
+      f'</div>')
+
 def page(lang):
     t = T[lang]; p = "" if lang=="en" else "../"
     canon = DOMAIN + PATH[lang]
@@ -112,10 +128,7 @@ def page(lang):
   <h1><span class="name">CHALET BIZET</span><span class="tag">{e(t["tagline"])}</span></h1>
   <a class="btn" href="#book">{e(t["cta"])}</a>
  </div>
- <div class="badges">
-  <a class="badge" href="{AIRBNB}" target="_blank" rel="noopener"><b class="air">airbnb</b><span class="big">5.0</span><span class="lbl">★ {e(t["guestfav"])}</span></a>
-  <a class="badge" href="{BOOKING}" target="_blank" rel="noopener"><b class="bkn">Booking.com</b><span class="big">9.6</span><span class="lbl">{e(t["exceptional"])}</span></a>
- </div>
+ {badges_html(lang)}
  <div class="dots">{dots}</div>
 </section>
 
