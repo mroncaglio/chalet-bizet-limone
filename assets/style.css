@@ -142,3 +142,13 @@ h1 .tag{display:block;font-family:-apple-system,sans-serif;font-weight:400;font-
 .foot-langs{flex-wrap:wrap;gap:10px}
 .foot-langs a{display:inline-flex;align-items:center;gap:6px;outline:none}
 .brand img.brand-logo{border-radius:8px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 6px rgba(0,0,0,.12)}
+/* logo without box: icon + text in logo typography (Marco 2026-12-20) */
+.brand{gap:12px;align-items:center}
+.brand img{width:60px;height:60px;border-radius:11px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.brand .bt{display:flex;flex-direction:column;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:30px;letter-spacing:.09em;line-height:1;white-space:nowrap}
+.brand .bt small{display:flex;align-items:center;gap:9px;font-family:-apple-system,Helvetica,Arial,sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.26em;margin-top:8px;opacity:1}
+.brand .bt small::before{content:"";width:26px;height:1.5px;background:currentColor}
+.top.solid .brand .bt{color:#3B2416}
+.top.solid .brand .bt small{color:#A8612E}
+@media (max-width:860px){.brand img{width:48px;height:48px}.brand .bt{font-size:22px}.brand .bt small{font-size:9px;letter-spacing:.2em;margin-top:6px}.brand .bt small::before{width:16px}}
+@media (max-width:380px){.brand .bt{font-size:19px}.brand .bt small{font-size:8px}}

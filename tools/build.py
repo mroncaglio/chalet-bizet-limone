@@ -98,7 +98,7 @@ def page(lang):
 </head>
 <body>
 <header class="top">
- <a class="brand" href="#top"><img class="brand-logo" src="{p}img/logo-header.png?v=3" width="203" height="60" alt="Chalet Bizet · Limone Piemonte 1400"></a>
+ <a class="brand" href="#top"><img src="{p}img/logo-icon-160.png?v=2" width="60" height="60" alt=""><span class="bt">CHALET BIZET<small>LIMONE PIEMONTE 1400</small></span></a>
  <nav class="menu" aria-label="Menu">{nav}<div class="langs menu-langs">{langsw}</div></nav>
  <div class="langs">{langpick}</div>
  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -227,7 +227,7 @@ def terms_page(lang):
 </head>
 <body class="legal">
 <header class="top solid">
- <a class="brand" href="{home}"><img class="brand-logo" src="{p}img/logo-header.png?v=3" width="203" height="60" alt="Chalet Bizet · Limone Piemonte 1400"></a>
+ <a class="brand" href="{home}"><img src="{p}img/logo-icon-160.png?v=2" width="60" height="60" alt=""><span class="bt">CHALET BIZET<small>LIMONE PIEMONTE 1400</small></span></a>
  <div class="langs" style="margin-left:auto">{langpick}</div>
 </header>
 <main class="wrap legal-text">
