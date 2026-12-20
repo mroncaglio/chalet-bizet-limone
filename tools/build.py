@@ -4,6 +4,10 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n import T, REVIEWS, MONTHS, ALT
 from terms_i18n import TERMS
+import hashlib
+_ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def _v(f): return hashlib.md5(open(os.path.join(_ROOT,'assets',f),'rb').read()).hexdigest()[:8]
+CSSV,JSV=_v('style.css'),_v('site.js')
 OUT = sys.argv[1]
 DOMAIN = "https://www.chalet-bizet-limone-piemonte.com"
 LANGS = ["en","it","fr","es","nl"]
@@ -74,7 +78,7 @@ def page(lang):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b2118">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml"><link rel="icon" href="{p}img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
-<link rel="stylesheet" href="{p}assets/style.css">
+<link rel="stylesheet" href="{p}assets/style.css?v={CSSV}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>
 </head>
@@ -183,7 +187,7 @@ def page(lang):
 </footer>
 
 <div class="lb" hidden><button class="lb-x" aria-label="{e(t["close"])}">×</button><button class="lb-p" aria-label="{e(t["prev"])}">‹</button><img alt=""><button class="lb-n" aria-label="{e(t["next"])}">›</button></div>
-<script src="{p}assets/site.js" defer></script>
+<script src="{p}assets/site.js?v={JSV}" defer></script>
 </body>
 </html>'''
 
@@ -203,7 +207,7 @@ def terms_page(lang):
 <link rel="canonical" href="{url}">
 {hl}
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml"><link rel="icon" href="{p}img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
-<link rel="stylesheet" href="{p}assets/style.css">
+<link rel="stylesheet" href="{p}assets/style.css?v={CSSV}">
 </head>
 <body class="legal">
 <header class="top solid">
