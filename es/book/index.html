@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b2118">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=2d3475d2">
+<link rel="stylesheet" href="/assets/style.css?v=cd38b689">
 
 </head>
 <body>
@@ -26,21 +26,25 @@
 <main class="subpage"><section class="wrap page-head"><h1>Reservar</h1><p class="muted">Al reservar directamente tratas con nosotros en persona, sin comisiones de plataformas.</p></section>
 <section class="wrap avail">
  <h2>Disponibilidad</h2>
- <p>Este calendario muestra cuándo está libre Chalet Bizet. Los días en rojo ya están reservados. Para reservar, elige tus fechas en el formulario de abajo: verás el precio al momento.</p>
+ <p>Este calendario muestra cuándo está libre Chalet Bizet. Los días en rojo ya están reservados. Para reservar, envíanos tus fechas con el formulario de abajo, por WhatsApp o por teléfono.</p>
  <div class="legend"><span><i class="free"></i>Libre</span><span><i class="busy"></i>Reservado</span><span><i class="chg"></i>Día de entrada / salida</span></div>
  <a class="btn" href="#bookform">Elegir fechas y reservar ↓</a>
  <div class="cal"><iframe class="cal-big" title="Disponibilidad" src="https://login.smoobu.com/es/cockpit/widget/show-calendar-iframe/2116271/f2418948f95d700acdd2340332dfc3698aac9288e83998a90783b4550d28a2fe" loading="lazy"></iframe><iframe class="cal-small" title="Disponibilidad" src="https://login.smoobu.com/es/cockpit/widget/show-calendar-iframe/2116271/f2418948f95d700acdd2340332dfc3698aac9288e83998a90783b4550d28a2fe" loading="lazy"></iframe></div>
 </section>
 <section id="bookform" class="book-sec">
  <div class="wrap">
-  <h2>Reserva tu estancia</h2><p>Elige las fechas de llegada y salida y el número de personas, y pulsa Buscar para ver el precio.</p>
+  <h2>Reserva tu estancia</h2><p>Elige tus fechas y el número de personas y envíanos tu solicitud: te respondemos con el precio y confirmamos la reserva personalmente.</p>
   <p class="terms-note"><a href="/es/terms/">Al reservar aceptas nuestros términos y condiciones.</a></p>
-  <div id="smoobu" data-src="https://login.smoobu.com/es/booking-tool/iframe/826921/2116271"></div>
-  <p class="muted">¿Prefieres preguntar antes? Envíanos tus fechas:</p>
-  <div class="contact-btns">
-   <a class="btn" href="https://wa.me/31610577479?text=Hola%20Marco%2C%20me%20gustar%C3%ADa%20reservar%20Chalet%20Bizet%20del%20%E2%80%A6%20al%20%E2%80%A6%20para%20%E2%80%A6%20personas." target="_blank" rel="noopener">WhatsApp</a>
-   
-  </div>
+  <form class="rq" data-wa="31610577479" data-intro="Hola Marco y Astrid, me gustaría reservar Chalet Bizet." data-l-arr="Llegada" data-l-dep="Salida" data-l-g="Personas" data-l-n="Nombre" data-req="Indica la llegada, la salida y el número de personas.">
+   <label><span>Llegada</span><input type="date" name="arr" required></label>
+   <label><span>Salida</span><input type="date" name="dep" required></label>
+   <label><span>Personas</span><select name="g" required><option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
+   <label><span>Tu nombre</span><input type="text" name="n" autocomplete="name"></label>
+   <label class="wide"><span>Mensaje (opcional)</span><textarea name="m" rows="3"></textarea></label>
+   <p class="rq-err" hidden></p>
+   <div class="wide rq-btns"><button class="btn" type="submit">Enviar la solicitud por WhatsApp</button><a class="btn ghost" href="tel:+31610577479">O llámanos · +31 6 10577479</a></div>
+   <p class="wide muted small">Tu solicitud se abre en WhatsApp con todos los datos ya rellenados. Te respondemos con el precio y confirmamos la reserva personalmente.</p>
+  </form>
  </div>
 </section></main>
 <footer class="foot">
@@ -54,6 +58,6 @@
 </footer>
 
 <div class="lb" hidden><button class="lb-x" aria-label="Cerrar">×</button><button class="lb-p" aria-label="Anterior">‹</button><img alt=""><button class="lb-n" aria-label="Siguiente">›</button></div>
-<script src="/assets/site.js?v=2788aef3" defer></script>
+<script src="/assets/site.js?v=f961465e" defer></script>
 </body>
 </html>

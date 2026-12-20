@@ -55,6 +55,19 @@
   if(sm&&sm.dataset.src){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();
     var s=document.createElement('script');s.src='https://login.smoobu.com/js/Settings/BookingToolIframe.js';
     s.onload=function(){BookingToolIframe.initialize({url:sm.dataset.src,baseUrl:'https://login.smoobu.com',target:'#smoobu'})};document.body.appendChild(s)}},{rootMargin:'600px'});io.observe(sm)}
+
+  // booking request form -> WhatsApp with all details
+  [].forEach.call(document.querySelectorAll('form.rq'),function(f){
+    var a=f.elements.arr,d=f.elements.dep,today=new Date().toISOString().slice(0,10);a.min=today;d.min=today;
+    a.addEventListener('change',function(){if(a.value){d.min=a.value;if(d.value&&d.value<=a.value)d.value=''}});
+    f.addEventListener('submit',function(e){e.preventDefault();var err=f.querySelector('.rq-err');
+      if(!a.value||!d.value||!f.elements.g.value||d.value<=a.value){err.textContent=f.dataset.req;err.hidden=false;return}err.hidden=true;
+      var fmt=function(v){var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0]};
+      var lines=[f.dataset.intro,'',f.dataset.lArr+': '+fmt(a.value),f.dataset.lDep+': '+fmt(d.value),f.dataset.lG+': '+f.elements.g.value];
+      if(f.elements.n.value.trim())lines.push(f.dataset.lN+': '+f.elements.n.value.trim());
+      if(f.elements.m.value.trim()){lines.push('');lines.push(f.elements.m.value.trim())}
+      window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')});
+  });
   var y=document.querySelector('.yr');if(y)y.textContent=new Date().getFullYear();
 })();
 document.addEventListener('click',function(e){document.querySelectorAll('details.lp[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});

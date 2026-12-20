@@ -4,7 +4,7 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n import T, REVIEWS, MONTHS, ALT
 from terms_i18n import TERMS
-from pages_i18n import PG
+from pages_i18n import PG, RQ
 import hashlib
 
 FLAG = {
@@ -100,7 +100,18 @@ def page(lang):
     faqh = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in t["faq"])
     bbox = f"{LNG-0.02},{LAT-0.012},{LNG+0.02},{LAT+0.012}"
     wa_msg = {"en":"Hello Marco, I'd like to book Chalet Bizet from … to … for … guests.","it":"Ciao Marco, vorrei prenotare Chalet Bizet dal … al … per … persone.","fr":"Bonjour Marco, je souhaite réserver Chalet Bizet du … au … pour … personnes.","es":"Hola Marco, me gustaría reservar Chalet Bizet del … al … para … personas.","nl":"Hallo Marco, ik wil Chalet Bizet graag boeken van … tot … voor … gasten."}[lang]
-    booking_block = (f'<div id="smoobu" data-src="{e(SMOOBU_IFRAME.format(lang=lang))}"></div>' if SMOOBU_IFRAME else f'<p class="fallback">{e(t["book_fallback"])}</p>')
+    R = RQ[lang]
+    gopts = "".join(f'<option value="{i}">{i}</option>' for i in range(1,9))
+    booking_block = f'''<form class="rq" data-wa="{WA}" data-intro="{e(R['wa'])}" data-l-arr="{e(R['f_arr'])}" data-l-dep="{e(R['f_dep'])}" data-l-g="{e(R['f_g'])}" data-l-n="{e(R['f_n'])}" data-req="{e(R['req'])}">
+   <label><span>{e(R['arr'])}</span><input type="date" name="arr" required></label>
+   <label><span>{e(R['dep'])}</span><input type="date" name="dep" required></label>
+   <label><span>{e(R['guests'])}</span><select name="g" required><option value=""></option>{gopts}</select></label>
+   <label><span>{e(R['name'])}</span><input type="text" name="n" autocomplete="name"></label>
+   <label class="wide"><span>{e(R['msg'])}</span><textarea name="m" rows="3"></textarea></label>
+   <p class="rq-err" hidden></p>
+   <div class="wide rq-btns"><button class="btn" type="submit">{e(R['send'])}</button><a class="btn ghost" href="tel:+{WA}">{e(R['call'])} · +31 6 10577479</a></div>
+   <p class="wide muted small">{e(R['note'])}</p>
+  </form>'''
     mail_btn = f'<a class="btn ghost" href="mailto:{EMAIL}?subject=Chalet%20Bizet">{e(t["contact_mail"])}</a>' if EMAIL else ''
     mail_foot = f'<a href="mailto:{EMAIL}">{e(EMAIL)}</a> · ' if EMAIL else ''
 
@@ -226,11 +237,6 @@ def page(lang):
   <h2>{e(P["bk_h"])}</h2><p>{e(P["bk_p"])}</p>
   <p class="terms-note"><a href="{PATH[lang]}terms/">{e(TERMS[lang]["accept"])}</a></p>
   {booking_block}
-  <p class="muted">{e(P["prefer"])}</p>
-  <div class="contact-btns">
-   <a class="btn" href="https://wa.me/{WA}?text={quote(wa_msg)}" target="_blank" rel="noopener">{e(t["contact_wa"])}</a>
-   {mail_btn}
-  </div>
  </div>
 </section>''')
     HOME_LDS = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>'

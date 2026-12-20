@@ -195,3 +195,16 @@ h1 .tag{display:block;font-family:-apple-system,sans-serif;font-weight:400;font-
 .menu a[aria-current]{box-shadow:inset 0 -2px 0 currentColor}
 @media (max-width:860px){.menu a[aria-current]{box-shadow:none;font-weight:700}}
 .subpage .page-head{padding-top:40px;padding-bottom:0}.subpage .page-head + section{padding-top:28px}
+/* booking request form (Marco 2026-12-20: no Smoobu booking box) */
+.rq{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 16px;max-width:900px;margin:18px auto 10px;padding:22px;background:#fff;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.06);text-align:left}
+.rq label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.rq input,.rq select,.rq textarea{font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.rq .wide{grid-column:1/-1}
+.rq-btns{display:flex;flex-wrap:wrap;gap:12px}
+.rq-btns .btn{border:0;cursor:pointer}
+.rq-btns a.btn.ghost{border:2px solid currentColor}
+.rq-err{grid-column:1/-1;color:#b3261e;margin:0}
+.rq .small{font-size:13px;margin:0}
+@media (max-width:760px){.rq{grid-template-columns:1fr 1fr;padding:16px}}
+@media (max-width:420px){.rq{grid-template-columns:1fr}}
+.rq-btns button.btn{font-family:inherit;font-size:inherit;font-weight:600;line-height:inherit}
