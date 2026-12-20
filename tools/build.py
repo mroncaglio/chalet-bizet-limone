@@ -4,6 +4,7 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n import T, REVIEWS, MONTHS, ALT
 from terms_i18n import TERMS
+from pages_i18n import PG
 import hashlib
 
 FLAG = {
@@ -53,6 +54,14 @@ def badges_html(lang):
       f'<a class="badge" href="{BOOKING}" target="_blank" rel="noopener"><span class="b-brand bk">Booking.com</span><span class="b-label"><span>{t["exceptional"]}</span></span><span class="b-text">{bkt}</span><span class="b-num"><b>9.6</b></span><span class="b-rev"><b>8</b><span>{rw}</span></span></a>'
       f'</div>')
 
+CAL_URL = "https://login.smoobu.com/{lang}/cockpit/widget/show-calendar-iframe/2116271/f2418948f95d700acdd2340332dfc3698aac9288e83998a90783b4550d28a2fe"
+SLUGS = ["", "chalet", "about", "contact", "book"]
+def navhtml(lang, cur):
+    items = list(zip(SLUGS, PG[lang]["nav"]))
+    items.insert(2, ("#reviews", T[lang]["nav"][2]))
+    def href(s): return PATH[lang] + ("#reviews" if s=="#reviews" else (s+"/" if s else ""))
+    return "".join(f'<a href="{href(s)}"' + (' aria-current="page"' if s==cur else '') + f'>{e(n)}</a>' for s,n in items)
+
 def page(lang):
     t = T[lang]; p = "" if lang=="en" else "../"
     canon = DOMAIN + PATH[lang]
@@ -69,8 +78,8 @@ def page(lang):
         "amenityFeature":[{"@type":"LocationFeatureSpecification","name":a,"value":True} for a in ["ski-in/ski-out","wifiAvailable","parking","evCharger","kitchen","washerDryer","bbq","balcony","petsAllowed","tv"]]},
       "sameAs":[AIRBNB,BOOKING],"logo":f"{DOMAIN}/img/icon-512.png"}
     faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in t["faq"]]}
-    nav = "".join(f'<a href="#{i}">{e(n)}</a>' for i,n in zip(["chalet","photos","reviews","location","book"],t["nav"]))
-    def lhref(l): return ("./" if lang=="en" else "../") + ("" if l=="en" else l+"/")
+    nav = navhtml(lang, "")
+    def lhref(l): return PATH[l]
     langsw = lang_links(lang, lhref)
     langpick = lang_pick(lang, lhref)
     slides = "".join(f'<div class="slide{" on" if i==0 else ""}" data-bg="{p}img/chalet-bizet-{n}-xl.jpg"' + f' style="background-position:{HERO_POS.get(n,"center")}' + (f';background-image:url({p}img/chalet-bizet-{n}-xl.jpg)' if i==0 else '') + f'" role="img" aria-label="{e(alt(lang,n))}"></div>' for i,n in enumerate(HERO))
@@ -79,7 +88,7 @@ def page(lang):
     about = "".join(f"<p>{e(x)}</p>" for x in t["about"])
     rooms = "".join(f'<li><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a,b in t["rooms"])
     amen = "".join(f"<li>{e(a)}</li>" for a in t["amen"])
-    gal = "".join(f'<a class="g" href="{p}img/chalet-bizet-{n}-xl.jpg" data-i="{i}"><img src="{p}img/chalet-bizet-{n}-s.jpg" alt="{e(alt(lang,n))}" loading="lazy" decoding="async"></a>' for i,n in enumerate(GAL))
+    gal = "".join(f'<a class="g" href="/img/chalet-bizet-{n}-xl.jpg" data-i="{i}"><img src="/img/chalet-bizet-{n}-s.jpg" alt="{e(alt(lang,n))}" loading="lazy" decoding="async"></a>' for i,n in enumerate(GAL))
     def rv(r):
         name,src,d,score,txt = r; y,m = d.split("-"); date = f'{MONTHS[lang][int(m)-1]} {y}'
         badge = f'<span class="score">{score}</span>' if src=="booking" else '<span class="stars" aria-label="5/5">★★★★★</span>'
@@ -94,39 +103,144 @@ def page(lang):
     booking_block = (f'<div id="smoobu" data-src="{e(SMOOBU_IFRAME.format(lang=lang))}"></div>' if SMOOBU_IFRAME else f'<p class="fallback">{e(t["book_fallback"])}</p>')
     mail_btn = f'<a class="btn ghost" href="mailto:{EMAIL}?subject=Chalet%20Bizet">{e(t["contact_mail"])}</a>' if EMAIL else ''
     mail_foot = f'<a href="mailto:{EMAIL}">{e(EMAIL)}</a> · ' if EMAIL else ''
-    return f'''<!DOCTYPE html>
+
+    def headf(TITLE, DESC, CANON, HREFL, NAV, LANGSW, LANGPICK, LDS):
+        return f'''<!DOCTYPE html>
 <html lang="{t["htmllang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(t["title"])}</title>
-<meta name="description" content="{e(t["desc"])}">
-<link rel="canonical" href="{canon}">
-{hreflang}
-<meta property="og:type" content="website"><meta property="og:title" content="{e(t["title"])}"><meta property="og:description" content="{e(t["desc"])}">
-<meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/img/chalet-bizet-01-xl.jpg"><meta property="og:locale" content="{t["locale"]}">
+<title>{e(TITLE)}</title>
+<meta name="description" content="{e(DESC)}">
+<link rel="canonical" href="{CANON}">
+{HREFL}
+<meta property="og:type" content="website"><meta property="og:title" content="{e(TITLE)}"><meta property="og:description" content="{e(DESC)}">
+<meta property="og:url" content="{CANON}"><meta property="og:image" content="{DOMAIN}/img/chalet-bizet-01-xl.jpg"><meta property="og:locale" content="{t["locale"]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b2118">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml"><link rel="icon" href="{p}img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
-<link rel="stylesheet" href="{p}assets/style.css?v={CSSV}">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v={CSSV}">
+{LDS}
 </head>
 <body>
 <header class="top">
- <a class="brand" href="#top"><img src="{p}img/logo-icon-160.png?v=2" width="60" height="60" alt=""><span class="bt">CHALET BIZET<small>LIMONE PIEMONTE 1400</small></span></a>
- <nav class="menu" aria-label="Menu">{nav}<div class="langs menu-langs">{langsw}</div></nav>
- <div class="langs">{langpick}</div>
+ <a class="brand" href="{PATH[lang]}"><img src="/img/logo-icon-160.png?v=2" width="60" height="60" alt=""><span class="bt">CHALET BIZET<small>LIMONE PIEMONTE 1400</small></span></a>
+ <nav class="menu" aria-label="Menu">{NAV}<div class="langs menu-langs">{LANGSW}</div></nav>
+ <div class="langs">{LANGPICK}</div>
  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
-<section class="hero" id="top" aria-label="Chalet Bizet">
+'''
+    def footf(LANGSW):
+        return f'''<footer class="foot">
+ <div class="wrap">
+  <p><strong>Chalet Bizet · Limone 1400</strong><br>Panice Soprana, 12015 Limone Piemonte (CN), Italia</p>
+  <p>{mail_foot}<a href="https://wa.me/{WA}">WhatsApp +31 6 10577479</a></p>
+  <p class="muted">{e(t["footer_lic"])} · © <span class="yr">2026</span> Chalet Bizet. {e(t["rights"])}</p>
+  <p><a href="{PATH[lang]}terms/">{e(TERMS[lang]["link"])}</a></p>
+  <p class="langs foot-langs">{LANGSW}</p>
+ </div>
+</footer>
+
+<div class="lb" hidden><button class="lb-x" aria-label="{e(t["close"])}">×</button><button class="lb-p" aria-label="{e(t["prev"])}">‹</button><img alt=""><button class="lb-n" aria-label="{e(t["next"])}">›</button></div>
+<script src="/assets/site.js?v={JSV}" defer></script>
+</body>
+</html>'''
+    P = PG[lang]
+    def sub(slug, title, desc, main):
+        canon_s = DOMAIN + PATH[lang] + slug + "/"
+        hl = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN+PATH[l]}{slug}/">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}/{slug}/">'
+        def lh(l): return PATH[l] + slug + "/"
+        ls = lang_links(lang, lh); lp = lang_pick(lang, lh)
+        nv = navhtml(lang, slug)
+        hd = headf(title, desc, canon_s, hl, nv, ls, lp, '')
+        ft = footf(ls)
+        return hd + '<main class="subpage">' + main + '</main>\n' + ft
+    ph = lambda h, sub_: f'<section class="wrap page-head"><h1>{e(h)}</h1><p class="muted">{e(sub_)}</p></section>'
+    cal = CAL_URL.format(lang=lang)
+    pages = {}
+    pages["chalet"] = sub("chalet", P["chalet_t"], P["chalet_d"], ph(P["chalet_h"], P["chalet_sub"]) + f'''
+<section id="chalet" class="wrap intro">
+ <ul class="facts">{facts}</ul>
+ <h2>{e(t["about_h"])}</h2>
+ {about}
+</section>
+<section class="wrap two">
+ <div><h2>{e(t["rooms_h"])}</h2><ul class="rooms">{rooms}</ul></div>
+ <div><h2>{e(t["amen_h"])}</h2><ul class="amen">{amen}</ul></div>
+</section>
+<section id="photos" class="gallery-sec">
+ <div class="wrap"><h2>{e(t["gallery_h"])}</h2><p class="muted">{e(t["gallery_more"])}</p></div>
+ <div class="gallery">{gal}</div>
+</section>
+<section class="wrap two">
+ <div><h2>{e(t["info_h"])}</h2><dl class="info">{info}</dl></div>
+ <div><h2>{e(t["faq_h"])}</h2><div class="faq">{faqh}</div></div>
+</section>
+<section id="location" class="wrap two loc">
+ <div>
+  <h2>{e(t["loc_h"])}</h2><p>{e(t["loc"])}</p>
+  <ul class="dist">{dist}</ul>
+  <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query={LAT},{LNG}" target="_blank" rel="noopener">{e(t["openmap"])} →</a>
+ </div>
+ <div class="map"><iframe title="Map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox={bbox}&amp;layer=mapnik&amp;marker={LAT},{LNG}"></iframe></div>
+</section>''')
+    pages["about"] = sub("about", P["about_t"], P["about_d"], ph(P["about_h"], P["about_sub"]) + f'''
+<section class="wrap hosts">
+ <img class="hosts-photo" src="/img/hosts-marco-astrid.jpg" srcset="/img/hosts-marco-astrid.jpg 480w, /img/hosts-marco-astrid-l.jpg 760w" sizes="(max-width:600px) 80vw, 320px" width="480" height="360" alt="Marco &amp; Astrid" loading="lazy" decoding="async">
+ <div><h2>{e(t["hosts_h"])}</h2><p>{e(t["hosts"])}</p></div>
+</section>
+<section class="wrap bizet"><img src="/img/logo-icon-160.png?v=2" width="120" height="120" alt="Bizet" loading="lazy"><div><h2>{e(P["bizet_h"])}</h2><p>{e(P["bizet"])}</p></div></section>
+<section class="wrap seasons">
+ <h2>{e(t["seasons_h"])}</h2>
+ <div class="cards">
+  <article class="card"><img src="/img/chalet-bizet-65-l.jpg" alt="{e(alt(lang,"65"))}" loading="lazy"><div><h3>{e(t["winter_h"])}</h3><p>{e(t["winter"])}</p></div></article>
+  <article class="card"><img src="/img/chalet-bizet-06-l.jpg" alt="{e(alt(lang,"06"))}" loading="lazy"><div><h3>{e(t["summer_h"])}</h3><p>{e(t["summer"])}</p></div></article>
+ </div>
+</section>''')
+    pages["contact"] = sub("contact", P["contact_t"], P["contact_d"], ph(P["contact_h"], P["contact_sub"]) + f'''
+<section class="wrap two contact-sec">
+ <div>
+  <h2>{e(P["write_h"])}</h2>
+  <div class="contact-btns left">
+   <a class="btn" href="https://wa.me/{WA}?text={quote(wa_msg)}" target="_blank" rel="noopener">WhatsApp</a>
+   <a class="btn ghost" href="tel:+{WA}">{e(P["call"])} +31 6 10577479</a>
+   {mail_btn}
+  </div>
+  <h2>{e(P["addr_h"])}</h2>
+  <p>Chalet Bizet · Limone 1400<br>Strada Panice Soprana<br>12015 Limone Piemonte (CN), Italia</p>
+  <p class="muted">{e(P["also"])} <a href="{AIRBNB}" target="_blank" rel="noopener">Airbnb</a> · <a href="{BOOKING}" target="_blank" rel="noopener">Booking.com</a></p>
+ </div>
+ <div class="map"><iframe title="Map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox={bbox}&amp;layer=mapnik&amp;marker={LAT},{LNG}"></iframe></div>
+</section>''')
+    pages["book"] = sub("book", P["book_t"], P["book_d"], ph(P["book_h"], t["book_sub"]) + f'''
+<section class="wrap avail">
+ <h2>{e(P["av_h"])}</h2>
+ <p>{e(P["av_p"])}</p>
+ <div class="legend"><span><i class="free"></i>{e(P["free"])}</span><span><i class="busy"></i>{e(P["busy"])}</span><span><i class="chg"></i>{e(P["chg"])}</span></div>
+ <a class="btn" href="#bookform">{e(P["go"])} ↓</a>
+ <div class="cal"><iframe class="cal-big" title="{e(P["av_h"])}" src="{cal}" loading="lazy"></iframe><iframe class="cal-small" title="{e(P["av_h"])}" src="{cal}" loading="lazy"></iframe></div>
+</section>
+<section id="bookform" class="book-sec">
+ <div class="wrap">
+  <h2>{e(P["bk_h"])}</h2><p>{e(P["bk_p"])}</p>
+  <p class="terms-note"><a href="{PATH[lang]}terms/">{e(TERMS[lang]["accept"])}</a></p>
+  {booking_block}
+  <p class="muted">{e(P["prefer"])}</p>
+  <div class="contact-btns">
+   <a class="btn" href="https://wa.me/{WA}?text={quote(wa_msg)}" target="_blank" rel="noopener">{e(t["contact_wa"])}</a>
+   {mail_btn}
+  </div>
+ </div>
+</section>''')
+    HOME_LDS = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>'
+    pages[''] = headf(t['title'], t['desc'], canon, hreflang, nav, langsw, langpick, HOME_LDS) + f'''<section class="hero" id="top" aria-label="Chalet Bizet">
  <div class="slides">{slides}</div>
  <button class="arrow prev" aria-label="{e(t["prev"])}">‹</button><button class="arrow next" aria-label="{e(t["next"])}">›</button>
  <div class="hero-text">
   <p class="kicker">{e(t["kicker"])}</p>
   <h1><span class="name">CHALET BIZET</span><span class="tag">{e(t["tagline"])}</span></h1>
-  <a class="btn" href="#book">{e(t["cta"])}</a>
+  <a class="btn" href="{PATH[lang]}book/">{e(t["cta"])}</a>
  </div>
  {badges_html(lang)}
  <div class="dots">{dots}</div>
@@ -181,6 +295,11 @@ def page(lang):
 <section id="book" class="book-sec">
  <div class="wrap">
   <h2>{e(t["book_h"])}</h2><p>{e(t["book_sub"])}</p>
+  <div class="avail home-avail">
+   <h3>{e(P["av_h"])}</h3>
+   <div class="legend"><span><i class="free"></i>{e(P["free"])}</span><span><i class="busy"></i>{e(P["busy"])}</span><span><i class="chg"></i>{e(P["chg"])}</span></div>
+   <div class="cal"><iframe class="cal-big" title="{e(P["av_h"])}" src="{CAL_URL.format(lang=lang)}" loading="lazy"></iframe><iframe class="cal-small" title="{e(P["av_h"])}" src="{CAL_URL.format(lang=lang)}" loading="lazy"></iframe></div>
+  </div>
   <p class="terms-note"><a href="terms/">{e(TERMS[lang]["accept"])}</a></p>
   {booking_block}
   <div class="contact-btns">
@@ -203,20 +322,8 @@ def page(lang):
 </section>
 </main>
 
-<footer class="foot">
- <div class="wrap">
-  <p><strong>Chalet Bizet · Limone 1400</strong><br>Panice Soprana, 12015 Limone Piemonte (CN), Italia</p>
-  <p>{mail_foot}<a href="https://wa.me/{WA}">WhatsApp +31 6 10577479</a></p>
-  <p class="muted">{e(t["footer_lic"])} · © <span class="yr">2026</span> Chalet Bizet. {e(t["rights"])}</p>
-  <p><a href="terms/">{e(TERMS[lang]["link"])}</a></p>
-  <p class="langs foot-langs">{langsw}</p>
- </div>
-</footer>
-
-<div class="lb" hidden><button class="lb-x" aria-label="{e(t["close"])}">×</button><button class="lb-p" aria-label="{e(t["prev"])}">‹</button><img alt=""><button class="lb-n" aria-label="{e(t["next"])}">›</button></div>
-<script src="{p}assets/site.js?v={JSV}" defer></script>
-</body>
-</html>'''
+''' + footf(langsw)
+    return pages
 
 def terms_page(lang):
     t = T[lang]; tm = TERMS[lang]; p = "../" if lang=="en" else "../../"
@@ -241,7 +348,9 @@ def terms_page(lang):
 <body class="legal">
 <header class="top solid">
  <a class="brand" href="{home}"><img src="{p}img/logo-icon-160.png?v=2" width="60" height="60" alt=""><span class="bt">CHALET BIZET<small>LIMONE PIEMONTE 1400</small></span></a>
- <div class="langs" style="margin-left:auto">{langpick}</div>
+ <nav class="menu" aria-label="Menu">{navhtml(lang, "terms")}<div class="langs menu-langs">{langsw}</div></nav>
+ <div class="langs">{langpick}</div>
+ <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 <main class="wrap legal-text">
  <p><a href="{home}">← {e(tm["back"])}</a></p>
@@ -251,6 +360,7 @@ def terms_page(lang):
  {body}
 </main>
 <footer class="foot"><div class="wrap"><p><strong>Chalet Bizet · Limone 1400</strong><br>Panice Soprana, 12015 Limone Piemonte (CN), Italia</p><p><a href="https://wa.me/{WA}">WhatsApp +31 6 10577479</a></p><p class="muted">{e(t["footer_lic"])}</p></div></footer>
+<script src="/assets/site.js?v={JSV}" defer></script>
 </body>
 </html>'''
 
@@ -259,10 +369,15 @@ for l in LANGS:
     os.makedirs(os.path.join(d,"terms"), exist_ok=True)
     open(os.path.join(d,"terms","index.html"),"w",encoding="utf-8").write(terms_page(l))
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(l))
+    for slug, html_ in page(l).items():
+        dd = os.path.join(d, slug) if slug else d
+        os.makedirs(dd, exist_ok=True)
+        open(os.path.join(dd,"index.html"),"w",encoding="utf-8").write(html_)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-for l in LANGS:
-    sm += f'<url><loc>{DOMAIN+PATH[l]}</loc>' + "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{DOMAIN+PATH[k]}"/>' for k in LANGS) + '</url>\n'
+for sl in SLUGS:
+    q = sl + "/" if sl else ""
+    for l in LANGS:
+        sm += f'<url><loc>{DOMAIN+PATH[l]+q}</loc>' + "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{DOMAIN+PATH[k]+q}"/>' for k in LANGS) + '</url>\n'
 for l in LANGS:
     sm += f'<url><loc>{DOMAIN+PATH[l]}terms/</loc>' + "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{DOMAIN+PATH[k]}terms/"/>' for k in LANGS) + '</url>\n'
 open(os.path.join(OUT,"sitemap.xml"),"w").write(sm + '</urlset>\n')
