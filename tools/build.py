@@ -38,18 +38,18 @@ e = html.escape
 def alt(lang, n): return ALT["en"].get(n, "Chalet Bizet")
 
 BADGE_T = {
- "en": ("Guest<br>favourite","One of the most loved homes on Airbnb, according to guests","Reviews","Rated by verified guests who stayed at Chalet Bizet"),
- "it": ("Amato dagli<br>ospiti","Uno degli alloggi più amati su Airbnb, secondo gli ospiti","Recensioni","Valutato da ospiti verificati che hanno soggiornato allo Chalet Bizet"),
- "fr": ("Coup de cœur<br>voyageurs","L’un des logements préférés sur Airbnb, d’après les voyageurs","Commentaires","Noté par des voyageurs vérifiés ayant séjourné au Chalet Bizet"),
- "es": ("Favorito entre<br>huéspedes","Uno de los alojamientos más queridos en Airbnb según los huéspedes","Reseñas","Valorado por huéspedes verificados que se alojaron en Chalet Bizet"),
- "nl": ("Favoriet bij<br>gasten","Een van de meest geliefde woningen op Airbnb, volgens gasten","Beoordelingen","Beoordeeld door geverifieerde gasten die in Chalet Bizet verbleven"),
+ "en": ("Perfect<br>score","Every guest so far has rated their stay 5 out of 5","Reviews","Rated by verified guests who stayed at Chalet Bizet"),
+ "it": ("Punteggio<br>pieno","Finora tutti gli ospiti hanno dato 5 su 5 al loro soggiorno","Recensioni","Valutato da ospiti verificati che hanno soggiornato allo Chalet Bizet"),
+ "fr": ("Note<br>parfaite","Jusqu’ici, tous les voyageurs ont donné 5 sur 5 à leur séjour","Commentaires","Noté par des voyageurs vérifiés ayant séjourné au Chalet Bizet"),
+ "es": ("Puntuación<br>perfecta","Hasta ahora todos los huéspedes han valorado su estancia con un 5 de 5","Reseñas","Valorado por huéspedes verificados que se alojaron en Chalet Bizet"),
+ "nl": ("Perfecte<br>score","Tot nu toe gaf elke gast zijn verblijf 5 uit 5","Beoordelingen","Beoordeeld door geverifieerde gasten die in Chalet Bizet verbleven"),
 }
 _LAUREL = '<svg viewBox="0 0 12 24" fill="#fff" aria-hidden="true"{st}><path d="M9 23C4 20 2 15 3 9" stroke="#fff" stroke-width="1.2" fill="none"/><ellipse cx="2.6" cy="7.5" rx="1.6" ry="3" transform="rotate(-20 2.6 7.5)"/><ellipse cx="2.4" cy="12.5" rx="1.6" ry="3" transform="rotate(-40 2.4 12.5)"/><ellipse cx="3.8" cy="17" rx="1.6" ry="3" transform="rotate(-60 3.8 17)"/><ellipse cx="6.5" cy="20.5" rx="1.5" ry="2.8" transform="rotate(-75 6.5 20.5)"/></svg>'
 def badges_html(lang):
     gf, loved, rw, bkt = BADGE_T[lang]; t = T[lang]
     l1 = _LAUREL.replace("{st}",""); l2 = _LAUREL.replace("{st}",' style="transform:scaleX(-1)"')
     return (f'<div class="badges">'
-      f'<a class="badge" href="{AIRBNB}" target="_blank" rel="noopener"><span class="b-brand air">Airbnb</span><span class="b-label">{l1}<span>{gf}</span>{l2}</span><span class="b-text">{loved}</span><span class="b-num"><b>5.0</b><i>★★★★★</i></span><span class="b-rev"><b>5</b><span>{rw}</span></span></a>'
+      f'<a class="badge" href="{AIRBNB}" target="_blank" rel="noopener"><span class="b-brand air">Airbnb</span><span class="b-label"><span>{gf}</span></span><span class="b-text">{loved}</span><span class="b-num"><b>5.0</b><i>★★★★★</i></span><span class="b-rev"><b>5</b><span>{rw}</span></span></a>'
       f'<a class="badge" href="{BOOKING}" target="_blank" rel="noopener"><span class="b-brand bk">Booking.com</span><span class="b-label"><span>{t["exceptional"]}</span></span><span class="b-text">{bkt}</span><span class="b-num"><b>9.6</b></span><span class="b-rev"><b>8</b><span>{rw}</span></span></a>'
       f'</div>')
 
