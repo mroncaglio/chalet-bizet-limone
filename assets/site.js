@@ -1,7 +1,7 @@
 (function(){
   // header style on scroll + mobile menu
   var top=document.querySelector('.top'),menu=document.querySelector('.menu'),burger=document.querySelector('.burger');
-  function hs(){top.classList.add('solid')}
+  function hs(){top.classList.toggle('solid',window.scrollY>60||menu.classList.contains('open'))}
   window.addEventListener('scroll',hs,{passive:true});hs();
   burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);hs()});
   menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false);hs()}});
