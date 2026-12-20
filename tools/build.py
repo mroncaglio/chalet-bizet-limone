@@ -10,7 +10,7 @@ LANGS = ["en","it","fr","es","nl"]
 PATH = {"en":"/","it":"/it/","fr":"/fr/","es":"/es/","nl":"/nl/"}
 HERO = ['43','46','01','66','06','03','31']
 HERO_POS = {'01':'center 40%','66':'center 60%'}
-GAL = ['01','46','06','02','03','43','14','26','04','24','07','15','31','38','35','20','29','05','33','30','25','37','36','16','12','13','08','11','10','65','66','67','68','76','64']
+GAL = ['01','heart','46','06','02','03','43','14','26','04','24','07','15','31','38','35','20','29','05','33','30','25','37','36','16','12','13','08','11','10','65','66','67','68','76','64']
 LAT, LNG = 44.1675625, 7.5679375
 EMAIL = os.environ.get("SITE_EMAIL","")   # contact address, set by the owner
 WA = "31610577479"
@@ -34,7 +34,7 @@ def page(lang):
         "occupancy":{"@type":"QuantitativeValue","value":8},
         "bed":[{"@type":"BedDetails","numberOfBeds":2,"typeOfBed":"Double"},{"@type":"BedDetails","numberOfBeds":4,"typeOfBed":"Single"}],
         "amenityFeature":[{"@type":"LocationFeatureSpecification","name":a,"value":True} for a in ["ski-in/ski-out","wifiAvailable","parking","evCharger","kitchen","washerDryer","bbq","balcony","petsAllowed","tv"]]},
-      "sameAs":[AIRBNB,BOOKING]}
+      "sameAs":[AIRBNB,BOOKING],"logo":f"{DOMAIN}/img/icon-512.png"}
     faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in t["faq"]]}
     nav = "".join(f'<a href="#{i}">{e(n)}</a>' for i,n in zip(["chalet","photos","reviews","location","book"],t["nav"]))
     def lhref(l): return ("./" if lang=="en" else "../") + ("" if l=="en" else l+"/")
@@ -73,14 +73,14 @@ def page(lang):
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/img/chalet-bizet-01-xl.jpg"><meta property="og:locale" content="{t["locale"]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b2118">
-<link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml"><link rel="icon" href="{p}img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
 <link rel="stylesheet" href="{p}assets/style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>
 </head>
 <body>
 <header class="top">
- <a class="brand" href="#top">CHALET BIZET<small>LIMONE 1400</small></a>
+ <a class="brand" href="#top"><img src="{p}img/logo-icon-96.png" width="44" height="44" alt=""><span>CHALET BIZET<small>LIMONE 1400</small></span></a>
  <nav class="menu" aria-label="Menu">{nav}<div class="langs menu-langs">{langsw}</div></nav>
  <div class="langs">{langsw}</div>
  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -202,12 +202,12 @@ def terms_page(lang):
 <title>{e(tm["page_title"])}</title>
 <link rel="canonical" href="{url}">
 {hl}
-<link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml"><link rel="icon" href="{p}img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
 <link rel="stylesheet" href="{p}assets/style.css">
 </head>
 <body class="legal">
 <header class="top solid">
- <a class="brand" href="{home}">CHALET BIZET<small>LIMONE 1400</small></a>
+ <a class="brand" href="{home}"><img src="{p}img/logo-icon-96.png" width="44" height="44" alt=""><span>CHALET BIZET<small>LIMONE 1400</small></span></a>
  <div class="langs" style="margin-left:auto">{langsw}</div>
 </header>
 <main class="wrap legal-text">
