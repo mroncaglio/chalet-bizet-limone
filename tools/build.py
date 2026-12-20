@@ -27,7 +27,7 @@ LANGS = ["en","it","fr","es","nl"]
 PATH = {"en":"/","it":"/it/","fr":"/fr/","es":"/es/","nl":"/nl/"}
 HERO = ['43','46','01','66','06','03','31']
 HERO_POS = {'01':'center 40%','66':'center 60%'}
-GAL = ['01','heart','46','06','02','03','43','14','26','04','24','07','15','31','38','35','20','29','05','33','30','25','37','36','16','12','13','08','11','10','65','66','67','68','76','64']
+GAL = ['01','heart','icon','46','06','02','03','43','14','26','04','24','07','15','31','38','35','20','29','05','33','30','25','37','36','16','12','13','08','11','10','65','66','67','68','76','64']
 LAT, LNG = 44.1675625, 7.5679375
 EMAIL = os.environ.get("SITE_EMAIL","")   # contact address, set by the owner
 WA = "31610577479"
@@ -98,7 +98,7 @@ def page(lang):
 </head>
 <body>
 <header class="top">
- <a class="brand" href="#top"><img class="brand-logo" src="{p}img/logo-header.png?v=2" width="203" height="60" alt="Chalet Bizet · Limone Piemonte 1400"></a>
+ <a class="brand" href="#top"><img class="brand-logo" src="{p}img/logo-header.png?v=3" width="203" height="60" alt="Chalet Bizet · Limone Piemonte 1400"></a>
  <nav class="menu" aria-label="Menu">{nav}<div class="langs menu-langs">{langsw}</div></nav>
  <div class="langs">{langpick}</div>
  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -227,7 +227,7 @@ def terms_page(lang):
 </head>
 <body class="legal">
 <header class="top solid">
- <a class="brand" href="{home}"><img class="brand-logo" src="{p}img/logo-header.png?v=2" width="203" height="60" alt="Chalet Bizet · Limone Piemonte 1400"></a>
+ <a class="brand" href="{home}"><img class="brand-logo" src="{p}img/logo-header.png?v=3" width="203" height="60" alt="Chalet Bizet · Limone Piemonte 1400"></a>
  <div class="langs" style="margin-left:auto">{langpick}</div>
 </header>
 <main class="wrap legal-text">

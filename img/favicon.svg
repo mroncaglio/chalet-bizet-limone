@@ -143,8 +143,13 @@
 <line x1="198" y1="216" x2="195" y2="234" stroke="#7E7970" stroke-width="1"/>
 <line x1="212" y1="216" x2="216" y2="234" stroke="#7E7970" stroke-width="1"/>
 <line x1="226" y1="216" x2="223" y2="234" stroke="#7E7970" stroke-width="1"/>
-<path d="M10,226 Q90,214 150,222 T250,218 L250,250 L10,250 Z" fill="#6FA85A"/></g><g opacity=".95"><path d="M140,228 q4,-6 8,0 q3,-5 6,0 Z M128,236 q3,-5 6,0 q3,-4 6,0 Z M150,240 q3,-5 6,0 Z" fill="#6FA85A"/><ellipse cx="176" cy="232" rx="10" ry="3" fill="#fff"/><ellipse cx="196" cy="242" rx="7" ry="2.4" fill="#fff"/><ellipse cx="168" cy="244" rx="6" ry="2" fill="#fff"/></g>
- <g filter="url(#halo)" stroke="#4A2C17" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<path d="M10,226 Q90,214 150,222 T250,218 L250,250 L10,250 Z" fill="#6FA85A"/></g><g opacity=".95"><path d="M140,228 q4,-6 8,0 q3,-5 6,0 Z M128,236 q3,-5 6,0 q3,-4 6,0 Z M150,240 q3,-5 6,0 Z" fill="#6FA85A"/><ellipse cx="176" cy="232" rx="10" ry="3" fill="#fff"/><ellipse cx="196" cy="242" rx="7" ry="2.4" fill="#fff"/><ellipse cx="168" cy="244" rx="6" ry="2" fill="#fff"/></g><g>
+<path d="M118,77 L118,73 M142,77 L142,73" stroke="#3B2416" stroke-width="1.2"/>
+<rect x="85" y="77" width="90" height="17" rx="2.5" fill="#C98E52" stroke="#3B2416" stroke-width="1.5"/>
+<path d="M87,81.5 H173 M87,89.5 H173" stroke="#A0662F" stroke-width=".7" opacity=".6"/>
+<text x="130" y="89.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10" letter-spacing="1" fill="#3B2416">CHALET BIZET</text>
+</g>
+ <g  stroke="#4A2C17" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
   <!-- body: tall, slim, haunch on right -->
   <path d="M61.2,183.0 C53.5,199.5 48.0,224.25 51.3,238 L95.3,238 C100.8,221.5 94.2,199.5 78.8,183.0 Z" fill="#A0602D"/>
   <!-- haunch shading -->
