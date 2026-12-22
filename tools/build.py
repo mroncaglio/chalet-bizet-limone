@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import sys, os, json, html
+CF_BEACON = """<!-- Cloudflare Web Analytics (cookie-free) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9249a98d8b074938b56de9f4355ad8b0"}'></script>"""
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n import T, REVIEWS, MONTHS, ALT
@@ -167,6 +168,7 @@ def page(lang):
 
 <div class="lb" hidden><button class="lb-x" aria-label="{e(t["close"])}">×</button><button class="lb-p" aria-label="{e(t["prev"])}">‹</button><img alt=""><button class="lb-n" aria-label="{e(t["next"])}">›</button></div>
 <script src="/assets/site.js?v={JSV}" defer></script>
+{CF_BEACON}
 </body>
 </html>'''
     P = PG[lang]
@@ -376,6 +378,7 @@ def terms_page(lang):
 </main>
 <footer class="foot"><div class="wrap"><p><strong>Chalet Bizet · Limone 1400</strong><br>Panice Soprana, 12015 Limone Piemonte (CN), Italia</p><p><a href="https://wa.me/{WA}">WhatsApp +31 6 10577479</a></p><p class="muted">{e(t["footer_lic"])}</p></div></footer>
 <script src="/assets/site.js?v={JSV}" defer></script>
+{CF_BEACON}
 </body>
 </html>'''
 
